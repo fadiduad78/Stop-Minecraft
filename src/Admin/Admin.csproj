@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>MinecraftGuardian.Admin</AssemblyName>
+    <OutputType>WinExe</OutputType>
+    <ApplicationManifest>../Windows.manifest</ApplicationManifest>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.csproj" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.ServiceProcess" />
+    <Compile Include="../WindowsPipe.cs" Link="WindowsPipe.cs" />
+  </ItemGroup>
+</Project>
