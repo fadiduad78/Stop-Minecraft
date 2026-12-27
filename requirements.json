@@ -1,0 +1,6 @@
+{
+  "dotnetSdk": "8.0.428",
+  "architecture": "x64",
+  "targetFramework": "net48",
+  "dotnetInstallScript": "https://dot.net/v1/dotnet-install.ps1"
+}

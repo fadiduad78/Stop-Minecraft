@@ -354,6 +354,15 @@ internal static class Program
                 m.Policy.SetOverride(-1, 1); Equal("Temporarily blocked", m.Policy.BlockReason);
                 m.Awake(60000); Equal(null, m.Policy.BlockReason);
             },
+            ["Temporary override rejects invalid values"] = () =>
+            {
+                var m = new Machine();
+                Throws<ArgumentOutOfRangeException>(() => m.Policy.SetOverride(2, 10));
+                Throws<ArgumentOutOfRangeException>(() => m.Policy.SetOverride(1, 0));
+                Throws<ArgumentOutOfRangeException>(() => m.Policy.SetOverride(-1, 1441));
+                Throws<ArgumentOutOfRangeException>(() => m.Policy.SetOverride(0, 1));
+                Equal(0, m.Policy.ActiveOverride);
+            },
             ["Explicit unlock bypasses expiration only until restore or next reset"] = () =>
             {
                 var m = new Machine(); m.Policy.Adjust(-90 * 60); m.Policy.SetBlock(false);
