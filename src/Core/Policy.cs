@@ -228,6 +228,17 @@ namespace MinecraftGuardian
         public void SetOverride(int kind, int minutes)
         {
             RequireHealthy();
+            if (kind < -1 || kind > 1)
+                throw new ArgumentOutOfRangeException(nameof(kind), "The override kind must be -1, 0, or 1.");
+            if (kind == 0)
+            {
+                if (minutes != 0)
+                    throw new ArgumentOutOfRangeException(nameof(minutes), "Clearing an override must use zero minutes.");
+            }
+            else if (minutes < 1 || minutes > 1440)
+            {
+                throw new ArgumentOutOfRangeException(nameof(minutes), "A temporary override must last 1 to 1440 minutes.");
+            }
             if (kind == 0) State.Unlocked = false;
             State.Override = kind;
             State.OverrideBoot = clock.Boot;
